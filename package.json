@@ -1,0 +1,45 @@
+{
+  "name": "fuelfitdirectory",
+  "version": "1.0.0",
+  "description": "Living Wellness Ecosystem - Directory, AI SaaS, and Affiliate Hub",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbo",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "seed": "tsx scripts/seed-database.ts"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "framer-motion": "^11.0.0",
+    "firebase": "^10.12.0",
+    "stripe": "^15.0.0",
+    "@stripe/stripe-js": "^3.3.0",
+    "@google/generative-ai": "^0.11.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.3.0",
+    "lucide-react": "^0.378.0",
+    "react-hook-form": "^7.51.0",
+    "zod": "^3.23.0",
+    "date-fns": "^3.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
+    "tsx": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
