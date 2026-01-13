@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { GlassCard } from '@/components/shared/GlassCard';
@@ -22,13 +22,7 @@ export default function MealGenPage() {
 
   const currentMood = MOOD_TAGS.find((m) => m.value === moodParam);
 
-  useEffect(() => {
-    if (moodParam && !generatedMeal) {
-      generateMeal();
-    }
-  }, [moodParam]);
-
-  const generateMeal = async () => {
+  const generateMeal = useCallback(async () => {
     setIsGenerating(true);
 
     // TODO: Call Gemini API via Cloud Function
@@ -60,7 +54,13 @@ export default function MealGenPage() {
     });
 
     setIsGenerating(false);
-  };
+  }, [currentMood]);
+
+  useEffect(() => {
+    if (moodParam && !generatedMeal) {
+      generateMeal();
+    }
+  }, [moodParam, generatedMeal, generateMeal]);
 
   return (
     <div className="p-6 md:p-10 max-w-4xl mx-auto">
